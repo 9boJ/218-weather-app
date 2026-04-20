@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   (await google.maps.importLibrary('places'));
         let currentLat = null;
         let currentLng = null;
-  const OPEMWEATHERMAP_KEY = '';
+  const OPEMWEATHERMAP_KEY = 'a7ee35e986660cd26ad86ae6316c09b5';
 
   const placeAutocomplete = new google.maps.places.PlaceAutocompleteElement({
     includedPrimaryTypes: ['locality', 'administrative_area_level_3']
@@ -65,6 +65,7 @@ async function fetchWeatherData(lat,lng,unitSystem) {
 }
 async function fetchForecastData(lat,lng,unitSystem) {
   const url = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lng}&units=${unitSystem}&exclude=minutely,hourly&appid=${OPEMWEATHERMAP_KEY}`
+ console.log(url)
   try {
     const response = await fetch(url);
     if (!response.ok) {
@@ -123,8 +124,6 @@ async function fetchForecastData(lat,lng,unitSystem) {
 
         const iconCode = data.weather[0].icon;
         document.getElementById("weather-icon").src = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
-
-        addCSS(data);
     }
 
     function setText(elementId, text) {

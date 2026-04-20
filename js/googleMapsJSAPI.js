@@ -23,7 +23,7 @@
 )
 (
     {
-        key: "",
+        key: "AIzaSyBlH6S82PBTIaNj1rIvk1b4nvSTnW9gSRI",
         v: "weekly"
     }
 );
